@@ -19,6 +19,8 @@ function permitted(path:string,method:string){
     if(tableReads.has(table?.[1]||''))return true;
   }
   if(method==='POST'){
+    // Hostfly enforces the exact public telemetry envelope and rate limit.
+    if(path==='/rest/v1/page_analytics')return true;
     const rpc=/^\/rest\/v1\/rpc\/([a-z_]+)$/.exec(path);
     const fn=/^\/functions\/v1\/([a-z-]+)$/.exec(path);
     return rpcReads.has(rpc?.[1]||'')||publicPosts.has(fn?.[1]||'');
